@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Thabang Mark Odirile, Computer Systems Engineering student at Botswana Accountancy College, Gaborone, Botswana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b0b0c;--muted:#6b6f76;--line:#e4e6e9;--link:#0b5aa6;--glow:#bff0fb}
 *{box-sizing:border-box}
@@ -68,6 +68,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #0b5aa6;outline-offset:2p
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .lb.open{display:flex}
 .lb img{max-width:min(1200px,100%);max-height:100%;border-radius:10px}
+.end{background:#f8f3ea;margin-top:90px;padding:56px 0 28px;overflow:hidden;text-align:center;color:#0b0b0c}
+.end h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(54px,9.5vw,118px);line-height:.92;letter-spacing:.005em;margin:64px auto;padding:0 24px;max-width:980px}
+.trow{display:flex;width:max-content;margin-bottom:34px;animation:drift var(--d,60s) linear infinite;animation-delay:var(--o,0s)}
+.trow.rev{animation-direction:reverse}
+.t{font-family:'Space Mono',ui-monospace,monospace;font-size:12px;text-transform:uppercase;padding:4px 9px;border-radius:6px;margin-right:var(--g,120px);white-space:nowrap;color:#111}
+.t.b{background:#b4c2f0}.t.r{background:#f2a9a9}.t.y{background:#fcd98a}
+@keyframes drift{to{transform:translateX(-50%)}}
+.end small{display:block;margin-top:44px;font-family:'Space Mono',monospace;font-size:12px;color:#6b6358}
+@media (prefers-reduced-motion:reduce){.trow{animation:none}}
+.side{transition:opacity .25s}
 </style>
 </head>
 <body>
@@ -155,6 +165,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #0b5aa6;outline-offset:2p
   </section>
 </div>
 </main>
+<section class="end" aria-label="Closing section">
+  <div id="rowsTop" aria-hidden="true"></div>
+  <h2>Scroll ends, but the building doesn’t</h2>
+  <div id="rowsBottom" aria-hidden="true"></div>
+  <small>© <span id="yr"></span> Thabang Mark Odirile · Gaborone, Botswana</small>
+</section>
+
 
 <script>
 (function(){
@@ -181,6 +198,26 @@ a:focus-visible,button:focus-visible{outline:2px solid #0b5aa6;outline-offset:2p
 document.querySelectorAll('.zoom').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open')})});
 function c(){lb.classList.remove('open')}
 lb.addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape')c()});})();
+</script>
+<script>
+(function(){
+var R=[["Java","Jakarta EE","Spring Boot","Apache Tomcat","MVC","JavaScript","HTML/CSS"],
+["Android","Android Studio","Mobile Apps","Git","GitHub","VS Code","IntelliJ IDEA"],
+["SQL","MySQL","Database Design","Data Analytics","Python","Cloud Computing"],
+["IoT","Smart Parking","Fog Computing","RNN","Intelligent Systems","AI / ML"],
+["Cisco IOS","Subnetting","IPv6","OSI / TCP-IP","Windows Admin","System Design","Research & Innovation"]];
+var C=["b","r","y"],cfg=[[70,0,0],[85,1,-20],[75,0,-10],[90,1,-35],[80,0,-5]];
+function row(i){var d=document.createElement('div');d.className='trow'+(cfg[i][1]?' rev':'');
+d.style.setProperty('--d',cfg[i][0]+'s');d.style.setProperty('--o',cfg[i][2]+'s');d.style.setProperty('--g',(90+i*14)+'px');
+var h='';for(var k=0;k<6;k++)R[i].forEach(function(t,j){h+='<span class="t '+C[(j+i)%3]+'">'+t.replace(/&/g,'&amp;')+'</span>'});
+d.innerHTML=h;return d}
+var top=document.getElementById('rowsTop'),bot=document.getElementById('rowsBottom');
+[0,1].forEach(function(i){top.appendChild(row(i))});[2,3,4].forEach(function(i){bot.appendChild(row(i))});
+var endEl=document.querySelector('.end'),sideEl=document.getElementById('side');
+function hideSide(){sideEl.style.opacity=endEl.getBoundingClientRect().top<innerHeight*0.6?'0':'1';sideEl.style.pointerEvents=sideEl.style.opacity==='0'?'none':''}
+window.addEventListener('scroll',hideSide,{passive:true});hideSide();
+document.getElementById('yr').textContent=new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
